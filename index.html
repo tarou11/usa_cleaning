@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>うさちゃんクリーニング 青森店｜青森県青森市南佃</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a2238;
+    --ink-soft: #4a5468;
+    --navy: #16203a;
+    --paper: #f7fafc;
+    --line: rgba(26, 34, 56, 0.12);
+    --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --gothic: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--gothic);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  br.sp { display: none; }
+
+  /* ---------- FV ---------- */
+  .fv {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    background: url("images/fv.jpg") center / cover no-repeat;
+    overflow: hidden;
+  }
+  .fv-brand {
+    position: absolute;
+    top: 56px; left: 28px;
+    writing-mode: vertical-rl;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    z-index: 2;
+  }
+  .fv-brand span { display: block; margin-top: 1.2em; }
+  .fv-copy {
+    position: absolute;
+    top: 80px; left: 12%;
+    bottom: 80px;
+    writing-mode: vertical-rl;
+    font-family: var(--mincho);
+    font-size: clamp(26px, min(3.4vw, 5.2vh), 44px);
+    font-weight: 400;
+    line-height: 2.1;
+    letter-spacing: 0.2em;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .fv-intro {
+    position: absolute;
+    right: 4%; bottom: 150px;
+    font-size: 14px;
+    line-height: 2.2;
+    letter-spacing: 0.06em;
+    z-index: 2;
+    white-space: nowrap;
+    text-align: right;
+  }
+  .fv-cta {
+    position: absolute;
+    right: 4%; bottom: 60px;
+    z-index: 2;
+  }
+
+  /* ---------- Button ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 240px;
+    padding: 18px 36px;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--gothic);
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    border: 1px solid var(--navy);
+    border-radius: 0;
+    transition: background-color .5s ease, color .5s ease, transform .5s ease, box-shadow .5s ease;
+  }
+  .btn:hover {
+    background: transparent;
+    color: var(--navy);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(22, 32, 58, 0.14);
+  }
+  .btn:active { transform: translateY(-1px); }
+  .btn.light { background: transparent; color: var(--navy); }
+  .btn.light:hover { background: var(--navy); color: #fff; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 160px 0; }
+  .wrap { width: min(1080px, 88%); margin: 0 auto; }
+  .sec-label {
+    font-family: var(--mincho);
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .sec-title {
+    font-family: var(--mincho);
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 500;
+    line-height: 1.9;
+    letter-spacing: 0.12em;
+    margin-bottom: 36px;
+  }
+  .sec-text { font-size: 15px; line-height: 2.2; color: var(--ink-soft); }
+  .sec-text + .sec-text { margin-top: 1.4em; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 96px;
+    align-items: center;
+  }
+  /* 画像と文章を左右交互に配置 */
+  .row.img-left { grid-template-columns: 0.9fr 1.1fr; }
+  .row.img-left .row-img { order: 1; }
+  .row.img-left .row-body { order: 2; }
+  .row-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .alt { background: #fff; }
+
+  /* Reviews */
+  .reviews { margin-top: 36px; display: grid; gap: 28px; }
+  .review { border-top: 1px solid var(--line); padding-top: 22px; }
+  .stars { color: #b8a27a; letter-spacing: 0.2em; font-size: 14px; margin-bottom: 10px; }
+  .review p { font-size: 15px; color: var(--ink-soft); }
+
+  /* Quote */
+  .story-quote {
+    font-family: var(--mincho);
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 2;
+    letter-spacing: 0.12em;
+    margin-bottom: 28px;
+    padding-left: 24px;
+    border-left: 1px solid var(--ink);
+  }
+
+  /* Proposal (centered) */
+  .center { text-align: center; }
+  .center .sec-title, .center .sec-label { text-align: center; }
+  .center .sec-text { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .proposal-box {
+    margin: 48px auto 0;
+    max-width: 760px;
+    padding: 48px 56px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .proposal-box h3 {
+    font-family: var(--mincho);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin-bottom: 18px;
+    line-height: 1.9;
+  }
+  .proposal-box p { font-size: 15px; color: var(--ink-soft); line-height: 2.1; }
+
+  /* Store info + map */
+  .access { background: #fff; }
+  .access-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .info-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .info-table th, .info-table td {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  .info-table th { width: 30%; color: var(--ink-soft); font-size: 14px; white-space: nowrap; }
+  .info-table a { color: var(--ink); text-underline-offset: 3px; }
+  .map-frame {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    display: block;
+    filter: grayscale(20%) contrast(95%);
+  }
+  .map-btn-wrap { margin-top: 24px; text-align: center; }
+
+  footer {
+    padding: 56px 0 48px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 2.2;
+  }
+  footer .brand { font-family: var(--mincho); letter-spacing: 0.2em; color: var(--ink); }
+  footer a { color: var(--ink-soft); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    section { padding: 110px 0; }
+    .row, .row.img-left { grid-template-columns: 1fr; gap: 48px; }
+    .row.img-left .row-img, .row.img-left .row-body { order: initial; }
+    .access-grid { grid-template-columns: 1fr; gap: 56px; }
+    .proposal-box { padding: 36px 28px; }
+  }
+  @media (max-width: 640px) {
+    br.sp { display: inline; }
+    .fv-brand { top: 36px; left: 16px; font-size: 10px; }
+    .fv-copy {
+      top: 96px; bottom: auto; left: auto; right: 22%;
+      font-size: 24px; line-height: 2; justify-content: flex-start;
+    }
+    .fv-intro {
+      left: 7%; right: auto; bottom: 150px;
+      font-size: 12px; line-height: 2.1;
+      white-space: normal;
+    }
+    .fv-cta { right: 7%; left: auto; bottom: 48px; }
+    .fv-cta .btn { min-width: 180px; padding: 14px 20px; font-size: 13px; }
+    .info-table th { width: 34%; white-space: normal; }
+    .btn { min-width: 0; width: 100%; }
+    .fv-cta .btn { width: auto; }
+    .map-frame { height: 320px; }
+    .wrap { width: 90%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FV -->
+<section class="fv" id="top" style="padding:0;">
+  <div class="fv-brand">
+    うさちゃんクリーニング<span>青森店</span>
+  </div>
+
+  <h1 class="fv-copy">清潔と、しっとりなめらかな<br>仕上がりを。</h1>
+
+  <p class="fv-intro">
+    天然成分配合の自社開発洗剤で、<br>
+    しっとりなめらかに仕上げます。<br>
+    多彩な加工オプションにも対応しています。
+  </p>
+
+  <div class="fv-cta">
+    <a class="btn" href="#info">店舗情報を見る</a>
+  </div>
+</section>
+
+<!-- Feature 1 : 文章左 / 画像右 -->
+<section>
+  <div class="wrap">
+    <div class="row reveal">
+      <div class="row-body">
+        <p class="sec-label">FINISH</p>
+        <h2 class="sec-title">天然成分で、<br>着心地をしっとりなめらかに</h2>
+        <p class="sec-text">椿オイル、柿の実抽出エキス、天然のでんぷんのりの3つの天然成分を使い、高品質な仕上げを行います。</p>
+        <p class="sec-text">早い・安い・丁寧を大切に、衣類をやさしくケアします。</p>
+      </div>
+      <div class="row-img">
+        <img src="images/01.jpg" alt="仕上がった衣類のイメージ">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature 2 : 画像左 / 文章右 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="row img-left reveal">
+      <div class="row-body">
+        <p class="sec-label">CARE</p>
+        <h2 class="sec-title">特殊素材や大物にも<br>対応します</h2>
+        <p class="sec-text">カシミア・シルクなどの特殊素材、着物、布団、ぬいぐるみ、剣道防具なども取り扱っています。</p>
+        <p class="sec-text">はっ水加工、抗ウイルス・抗菌加工、防虫・防ダニ加工など、豊富な加工オプションもご用意しています。</p>
+      </div>
+      <div class="row-img">
+        <img src="images/02.jpg" alt="店内のイメージ">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature 3 : 文章左 / 画像右 -->
+<section>
+  <div class="wrap">
+    <div class="row reveal">
+      <div class="row-body">
+        <p class="sec-label">VOICE</p>
+        <h2 class="sec-title">お客様の声</h2>
+        <div class="reviews">
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>色移りして諦めていたシミを、綺麗に落としてくれました。</p>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>初めてでしたが、店員さんが親切で説明もわかりやすく安心できました。</p>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★</div>
+            <p>仕上がりがよく、初めてでも説明が丁寧でした。</p>
+          </div>
+        </div>
+      </div>
+      <div class="row-img">
+        <img src="images/03.jpg" alt="店舗のイメージ">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proposal (centered) -->
+<section class="center">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-label">IDEA</p>
+      <h2 class="sec-title">有ればいいなと思うサービス</h2>
+      <p class="sec-text">冬の道路に散布される融雪剤（塩カル）は、衣類の汚れや傷みの原因になりがちです。冬物の衣類を守るご提案です。</p>
+
+      <div class="proposal-box">
+        <h3>「防雪・消融雪剤（塩カル）除去＆強力ガード加工」<br>スノー＆塩カルプロテクト</h3>
+        <p>塩カルなどの汚れを除去したうえで、衣類を守る加工を施す冬季限定のメニューです。雪道を歩く機会が多い冬に、大切な衣類を清潔に保ちます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Store info + Map -->
+<section class="access" id="info">
+  <div class="wrap">
+    <div class="access-grid">
+      <div class="reveal">
+        <p class="sec-label">INFORMATION</p>
+        <h2 class="sec-title">店舗情報</h2>
+        <table class="info-table">
+          <tr><th>店名</th><td>うさちゃんクリーニング 青森店</td></tr>
+          <tr><th>住所</th><td>青森県青森市南佃1丁目19-25</td></tr>
+          <tr><th>電話番号</th><td>（017）765-1200</td></tr>
+          <tr><th>定休日</th><td>木曜日</td></tr>
+          <tr><th>会社名</th><td>株式会社ロイヤルコーポレーション</td></tr>
+          <tr><th>HP</th><td><a href="https://www.usachan.co.jp/" target="_blank" rel="noopener">https://www.usachan.co.jp/</a></td></tr>
+          <tr><th>お問い合わせ</th><td><a href="https://www.usachan.co.jp/contact/" target="_blank" rel="noopener">お問い合わせフォーム</a></td></tr>
+        </table>
+      </div>
+
+      <div class="reveal">
+        <iframe class="map-frame"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019.7260580342263!2d140.77879997553703!3d40.8120132314879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f9b9e485579afd7%3A0x85205a18157e6727!2z44GG44GV44Gh44KD44KT44Kv44Oq44O844OL44Oz44KwIOmdkuajruW6lw!5e0!3m2!1sja!2sjp!4v1797312444231!5m2!1sja!2sjp"
+          allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          title="うさちゃんクリーニング 青森店の地図"></iframe>
+        <div class="map-btn-wrap">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=40.8120132314879,140.77879997553703" target="_blank" rel="noopener">地図を開く</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="brand">うさちゃんクリーニング 青森店</p>
+  <p>青森県青森市南佃1丁目19-25｜TEL（017）765-1200</p>
+  <p>© 株式会社ロイヤルコーポレーション</p>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-in'));
+  }
+</script>
+</body>
+</html>
